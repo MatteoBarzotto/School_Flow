@@ -1,0 +1,54 @@
+<section class="mb-6">
+  <p class="text-sm font-medium text-emerald-700"><%= @instructor.name %></p>
+  <h1 class="mt-1 text-3xl font-semibold tracking-tight">Panel instruktora</h1>
+  <p class="mt-2 text-sm text-zinc-500">Skupiony widok zajęć, obecności i kondycji kursów.</p>
+</section>
+
+<section class="mb-6 grid gap-4 md:grid-cols-3">
+  <div class="rounded-lg border border-zinc-200 bg-white p-5">
+    <p class="text-sm text-zinc-500">Kursy</p>
+    <p class="mt-2 text-3xl font-semibold"><%= @courses.count %></p>
+  </div>
+  <div class="rounded-lg border border-zinc-200 bg-white p-5">
+    <p class="text-sm text-zinc-500">Uczestnicy</p>
+    <p class="mt-2 text-3xl font-semibold"><%= @courses.sum { |course| course.enrollments.active.count } %></p>
+  </div>
+  <div class="rounded-lg border border-zinc-200 bg-white p-5">
+    <p class="text-sm text-zinc-500">Nadchodzące zajęcia</p>
+    <p class="mt-2 text-3xl font-semibold"><%= @upcoming_lessons.count %></p>
+  </div>
+</section>
+
+<section class="grid gap-6 lg:grid-cols-[1fr_1fr]">
+  <div class="rounded-lg border border-zinc-200 bg-white">
+    <div class="border-b border-zinc-200 px-5 py-4">
+      <h2 class="font-semibold">Moje kursy</h2>
+    </div>
+    <div class="divide-y divide-zinc-100">
+      <% @courses.each do |course| %>
+        <%= link_to course, class: "grid gap-3 px-5 py-4 hover:bg-zinc-50 md:grid-cols-[1fr_auto]" do %>
+          <div>
+            <p class="font-medium"><%= course.title %></p>
+            <p class="mt-1 text-sm text-zinc-500"><%= course.active_enrollments_count %>/<%= course.capacity %> miejsc · <%= course.attendance_rate %>% frekwencji</p>
+          </div>
+          <span class="h-fit rounded-full px-2 py-1 text-xs font-medium <%= badge_class(course.risk_label) %>"><%= label_for(course.risk_label) %></span>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="rounded-lg border border-zinc-200 bg-white">
+    <div class="border-b border-zinc-200 px-5 py-4">
+      <h2 class="font-semibold">Najbliższe zajęcia</h2>
+    </div>
+    <div class="divide-y divide-zinc-100">
+      <% @upcoming_lessons.each do |lesson| %>
+        <%= link_to lesson.course, class: "block px-5 py-4 hover:bg-zinc-50" do %>
+          <p class="text-xs font-medium uppercase text-zinc-500"><%= l(lesson.starts_at, format: :short) %></p>
+          <p class="mt-2 font-medium"><%= lesson.topic %></p>
+          <p class="mt-1 text-sm text-zinc-500"><%= lesson.course.title %></p>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+</section>

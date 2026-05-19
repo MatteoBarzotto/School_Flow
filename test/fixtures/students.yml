@@ -1,0 +1,15 @@
+one:
+  school: one
+  first_name: Lena
+  last_name: Mazur
+  email: lena.mazur@example.test
+  phone: "+48 500 100 101"
+  guardian_name: Karolina Mazur
+
+two:
+  school: two
+  first_name: Maja
+  last_name: Lis
+  email: maja.lis@example.test
+  phone: "+48 500 100 103"
+  guardian_name: Ewa Lis

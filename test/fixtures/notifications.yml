@@ -1,0 +1,15 @@
+one:
+  school: one
+  title: Overdue payment reminder
+  body: Lena Mazur has an overdue balance.
+  category: 0
+  priority: 2
+  read_at:
+
+two:
+  school: one
+  title: Course almost full
+  body: English B1 Teens has only a few spots left.
+  category: 1
+  priority: 1
+  read_at: <%= Time.current %>

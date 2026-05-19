@@ -1,0 +1,15 @@
+one:
+  enrollment: one
+  amount_cents: 32000
+  due_on: <%= Date.current + 5.days %>
+  paid_on: 
+  status: 0
+  payment_method: 
+
+two:
+  enrollment: two
+  amount_cents: 22000
+  due_on: <%= Date.current - 5.days %>
+  paid_on: <%= Date.current - 1.day %>
+  status: 1
+  payment_method: card

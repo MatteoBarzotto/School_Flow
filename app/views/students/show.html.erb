@@ -1,0 +1,90 @@
+<section class="mb-6 flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+  <div>
+    <h1 class="text-3xl font-semibold tracking-tight"><%= @student.full_name %></h1>
+    <p class="mt-2 text-sm text-zinc-500"><%= @student.email %> · <%= @student.phone %></p>
+  </div>
+  <div class="flex gap-3">
+    <%= link_to "Edytuj", edit_student_path(@student), class: "rounded-md border border-zinc-300 bg-white px-4 py-2 text-sm font-medium hover:bg-zinc-100" %>
+    <%= link_to "Wróć", students_path, class: "rounded-md border border-zinc-300 bg-white px-4 py-2 text-sm font-medium hover:bg-zinc-100" %>
+  </div>
+</section>
+
+<section class="mb-6 grid gap-4 md:grid-cols-4">
+  <div class="rounded-lg border border-zinc-200 bg-white p-5">
+    <p class="text-sm text-zinc-500">Opiekun</p>
+    <p class="mt-2 font-medium"><%= @student.guardian_name.presence || "Brak danych" %></p>
+  </div>
+  <div class="rounded-lg border border-zinc-200 bg-white p-5">
+    <p class="text-sm text-zinc-500">Aktywne zapisy</p>
+    <p class="mt-2 text-2xl font-semibold"><%= @student.enrollments.active.count %></p>
+  </div>
+  <div class="rounded-lg border border-zinc-200 bg-white p-5">
+    <p class="text-sm text-zinc-500">Otwarte saldo</p>
+    <p class="mt-2 text-2xl font-semibold"><%= money(@student.payments.pending.sum(:amount_cents) + @student.payments.overdue.sum(:amount_cents)) %></p>
+  </div>
+  <div class="rounded-lg border border-zinc-200 bg-white p-5">
+    <p class="text-sm text-zinc-500">Ryzyko</p>
+    <p class="mt-3"><span class="rounded-full px-2 py-1 text-sm font-medium <%= badge_class(@student.risk_label) %>"><%= label_for(@student.risk_label) %></span></p>
+  </div>
+</section>
+
+<section class="grid gap-6 lg:grid-cols-[1fr_360px]">
+<div class="rounded-lg border border-zinc-200 bg-white">
+  <div class="border-b border-zinc-200 px-5 py-4">
+    <h2 class="font-semibold">Historia kursów</h2>
+  </div>
+  <div class="divide-y divide-zinc-100">
+    <% @enrollments.each do |enrollment| %>
+      <div class="grid gap-3 px-5 py-4 md:grid-cols-[1fr_auto]">
+        <div>
+          <p class="font-medium"><%= link_to enrollment.course.title, enrollment.course, class: "hover:text-emerald-700" %></p>
+          <p class="mt-1 text-sm text-zinc-500"><%= enrollment.course.category %> · zapis od <%= l(enrollment.enrolled_on, format: :long) %></p>
+        </div>
+        <span class="h-fit rounded-full px-2 py-1 text-xs font-medium <%= badge_class(enrollment.status) %>"><%= label_for(enrollment.status) %></span>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<aside class="space-y-6">
+  <div class="rounded-lg border border-zinc-200 bg-white p-5">
+    <h2 class="font-semibold">Dodaj notatkę CRM</h2>
+    <%= form_with model: [ @student, @student_note ], class: "mt-4 space-y-4" do |form| %>
+      <div>
+        <%= form.label :category, class: "mb-1 block text-sm font-medium" %>
+        <%= form.select :category, StudentNote.categories.keys.map { |category| [ label_for(category).capitalize, category ] }, {}, class: "w-full rounded-md border-zinc-300" %>
+      </div>
+      <div>
+        <%= form.label :body, class: "mb-1 block text-sm font-medium" %>
+        <%= form.text_area :body, rows: 4, class: "w-full rounded-md border-zinc-300" %>
+      </div>
+      <div>
+        <%= form.label :follow_up_on, class: "mb-1 block text-sm font-medium" %>
+        <%= form.date_field :follow_up_on, class: "w-full rounded-md border-zinc-300" %>
+      </div>
+      <%= form.submit "Dodaj notatkę", class: "w-full rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700" %>
+    <% end %>
+  </div>
+
+  <div class="rounded-lg border border-zinc-200 bg-white">
+    <div class="border-b border-zinc-200 px-5 py-4">
+      <h2 class="font-semibold">Historia CRM</h2>
+    </div>
+    <div class="divide-y divide-zinc-100">
+      <% @student_notes.each do |note| %>
+        <div class="px-5 py-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="rounded-full px-2 py-1 text-xs font-medium <%= badge_class(note.category) %>"><%= label_for(note.category) %></span>
+            <span class="text-xs text-zinc-500"><%= l(note.created_at.to_date, format: :short) %></span>
+          </div>
+          <p class="mt-2 text-sm"><%= note.body %></p>
+          <p class="mt-2 text-xs text-zinc-500">Autor: <%= note.user.name %><% if note.follow_up_on.present? %> · follow-up <%= l(note.follow_up_on, format: :long) %><% end %></p>
+        </div>
+      <% end %>
+      <% if @student_notes.empty? %>
+        <p class="px-5 py-4 text-sm text-zinc-500">Brak notatek CRM.</p>
+      <% end %>
+    </div>
+  </div>
+</aside>
+</section>

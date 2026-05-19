@@ -1,0 +1,70 @@
+pl:
+  date:
+    formats:
+      short: "%d.%m.%Y"
+      long: "%d %B %Y"
+    month_names:
+      - 
+      - stycznia
+      - lutego
+      - marca
+      - kwietnia
+      - maja
+      - czerwca
+      - lipca
+      - sierpnia
+      - września
+      - października
+      - listopada
+      - grudnia
+  time:
+    formats:
+      short: "%d.%m %H:%M"
+      long: "%d %B %Y %H:%M"
+  helpers:
+    submit:
+      create: "Utwórz"
+      update: "Zapisz"
+      submit: "Zapisz"
+  errors:
+    messages:
+      blank: "nie może być puste"
+      taken: "jest już zajęty"
+      invalid: "jest nieprawidłowe"
+      greater_than: "musi być większe niż %{count}"
+      greater_than_or_equal_to: "musi być większe lub równe %{count}"
+      less_than_or_equal_to: "musi być mniejsze lub równe %{count}"
+      not_a_number: "nie jest liczbą"
+  activerecord:
+    attributes:
+      course:
+        title: "Nazwa"
+        instructor_id: "Instruktor"
+        status: "Status"
+        category: "Kategoria"
+        level: "Poziom"
+        starts_on: "Data startu"
+        ends_on: "Data zakończenia"
+        capacity: "Limit miejsc"
+        price_cents: "Cena w groszach"
+      student:
+        first_name: "Imię"
+        last_name: "Nazwisko"
+        email: "Email"
+        phone: "Telefon"
+        guardian_name: "Opiekun"
+      enrollment:
+        student_id: "Uczestnik"
+        status: "Status"
+        notes: "Notatki"
+      lesson_session:
+        topic: "Temat"
+        starts_at: "Start"
+        duration_minutes: "Czas trwania"
+      attendance:
+        status: "Status"
+        note: "Notatka"
+      student_note:
+        category: "Kategoria"
+        body: "Treść"
+        follow_up_on: "Follow-up"

@@ -1,0 +1,58 @@
+<section class="mb-6 flex items-center justify-between">
+  <div>
+    <h1 class="text-3xl font-semibold tracking-tight">Kursy</h1>
+    <p class="mt-1 text-sm text-zinc-500">Zarządzanie grupami, miejscami i cyklem życia kursów.</p>
+  </div>
+  <%= link_to "Nowy kurs", new_course_path, class: "rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700" %>
+</section>
+
+<div data-controller="course-filter" class="rounded-lg border border-zinc-200 bg-white">
+  <div class="grid gap-3 border-b border-zinc-200 p-4 md:grid-cols-[1fr_180px_180px]">
+    <input data-course-filter-target="query" data-action="input->course-filter#apply" type="search" placeholder="Szukaj kursu lub instruktora" class="rounded-md border-zinc-300 text-sm">
+    <select data-course-filter-target="status" data-action="change->course-filter#apply" class="rounded-md border-zinc-300 text-sm">
+      <option value="">Wszystkie statusy</option>
+      <% Course.statuses.keys.each do |status| %>
+        <option value="<%= status %>"><%= label_for(status).capitalize %></option>
+      <% end %>
+    </select>
+    <select data-course-filter-target="category" data-action="change->course-filter#apply" class="rounded-md border-zinc-300 text-sm">
+      <option value="">Wszystkie kategorie</option>
+      <% @courses.map(&:category).uniq.sort.each do |category| %>
+        <option value="<%= category.downcase %>"><%= category %></option>
+      <% end %>
+    </select>
+  </div>
+
+  <div class="overflow-hidden">
+  <table class="w-full text-left text-sm">
+    <thead class="bg-zinc-100 text-xs uppercase text-zinc-500">
+      <tr>
+        <th class="px-4 py-3">Kurs</th>
+        <th class="px-4 py-3">Instruktor</th>
+        <th class="px-4 py-3">Daty</th>
+        <th class="px-4 py-3">Miejsca</th>
+        <th class="px-4 py-3">Frekwencja</th>
+        <th class="px-4 py-3">Cena</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-zinc-100">
+      <% @courses.each do |course| %>
+        <tr data-course-filter-target="row" data-query="<%= [ course.title, course.instructor.name, course.category, course.level ].join(" ").downcase %>" data-status="<%= course.status %>" data-category="<%= course.category.downcase %>" class="hover:bg-zinc-50">
+          <td class="px-4 py-4">
+            <%= link_to course.title, course, class: "font-medium text-zinc-950 hover:text-emerald-700" %>
+            <div class="mt-1 flex items-center gap-2 text-xs text-zinc-500">
+              <span><%= course.category %></span>
+              <span class="rounded-full px-2 py-1 font-medium <%= badge_class(course.status) %>"><%= label_for(course.status) %></span>
+            </div>
+          </td>
+          <td class="px-4 py-4"><%= course.instructor.name %></td>
+          <td class="px-4 py-4"><%= l(course.starts_on, format: :short) %> - <%= l(course.ends_on, format: :short) %></td>
+          <td class="px-4 py-4"><%= course.active_enrollments_count %>/<%= course.capacity %></td>
+          <td class="px-4 py-4"><%= course.attendance_rate %>% frekwencji</td>
+          <td class="px-4 py-4"><%= money(course.price_cents) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  </div>
+</div>

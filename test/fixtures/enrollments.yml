@@ -1,0 +1,13 @@
+one:
+  course: one
+  student: one
+  status: 0
+  enrolled_on: <%= Date.current - 2.days %>
+  notes: Prefers Tuesday groups.
+
+two:
+  course: two
+  student: two
+  status: 1
+  enrolled_on: <%= Date.current - 1.day %>
+  notes: Waiting for confirmation.

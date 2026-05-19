@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "School Flow" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="bg-zinc-50 text-zinc-950">
+    <header class="border-b border-zinc-200 bg-white">
+      <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+        <%= link_to root_path, class: "flex items-center gap-3 font-semibold" do %>
+          <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-600 text-white">SF</span>
+          <span>SchoolFlow</span>
+        <% end %>
+        <div class="flex items-center gap-2 text-sm">
+          <%= link_to "Pulpit", root_path, class: "rounded-md px-3 py-2 hover:bg-zinc-100" %>
+          <%= link_to "Kursy", courses_path, class: "rounded-md px-3 py-2 hover:bg-zinc-100" %>
+          <%= link_to "Uczestnicy", students_path, class: "rounded-md px-3 py-2 hover:bg-zinc-100" %>
+          <%= link_to "Raporty", reports_path, class: "rounded-md px-3 py-2 hover:bg-zinc-100" %>
+          <%= link_to "Instruktor", instructor_portal_path, class: "rounded-md px-3 py-2 hover:bg-zinc-100" %>
+          <span class="rounded-full bg-zinc-100 px-3 py-2 text-xs text-zinc-600"><%= current_user ? label_for(current_user.role).capitalize : "Demo" %></span>
+        </div>
+      </nav>
+    </header>
+
+    <main class="mx-auto max-w-6xl px-6 py-8">
+      <% if notice.present? %>
+        <p class="mb-6 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"><%= notice %></p>
+      <% end %>
+      <% if alert.present? %>
+        <p class="mb-6 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800"><%= alert %></p>
+      <% end %>
+      <%= yield %>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+one:
+  student: one
+  user: owner
+  category: 1
+  body: Guardian asked for monthly progress summary.
+  follow_up_on: <%= Date.current %>
+
+two:
+  student: one
+  user: support
+  category: 0
+  body: Prefers Tuesday groups.
+  follow_up_on:

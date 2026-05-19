@@ -1,0 +1,13 @@
+one:
+  course: one
+  starts_at: <%= Time.current.next_week.change(hour: 17) %>
+  duration_minutes: 60
+  topic: Conversation drills
+  status: 1
+
+two:
+  course: two
+  starts_at: <%= Time.current.next_week.change(hour: 18) %>
+  duration_minutes: 90
+  topic: Sketching warm-up
+  status: 0

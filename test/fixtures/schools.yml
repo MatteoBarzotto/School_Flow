@@ -1,0 +1,13 @@
+one:
+  name: Active Academy
+  slug: active-academy
+  contact_email: hello@active-academy.test
+  subscription_plan: 1
+  status: 0
+
+two:
+  name: Creative Studio
+  slug: creative-studio
+  contact_email: hello@creative-studio.test
+  subscription_plan: 0
+  status: 1

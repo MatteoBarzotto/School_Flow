@@ -1,0 +1,11 @@
+one:
+  school: one
+  name: Anna Kowalska
+  email: anna@active-academy.test
+  specialty: English
+
+two:
+  school: two
+  name: Julia Zielinska
+  email: julia@creative-studio.test
+  specialty: Drawing

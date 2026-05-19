@@ -1,0 +1,18 @@
+owner:
+  school: one
+  name: Weronika Admin
+  email: owner@active-academy.test
+  role: 0
+
+instructor:
+  school: one
+  instructor: one
+  name: Anna Instructor
+  email: anna.instructor@active-academy.test
+  role: 1
+
+support:
+  school: one
+  name: Support Team
+  email: support@active-academy.test
+  role: 2

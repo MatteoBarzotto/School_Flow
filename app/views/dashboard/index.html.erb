@@ -1,0 +1,113 @@
+<section class="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+  <div>
+    <p class="text-sm font-medium text-emerald-700"><%= current_school.name %></p>
+    <h1 class="mt-1 text-3xl font-semibold tracking-tight">Pulpit operacyjny</h1>
+  </div>
+  <div class="flex gap-3">
+    <%= link_to "Nowy kurs", new_course_path, class: "rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700" %>
+    <%= link_to "Nowy uczestnik", new_student_path, class: "rounded-md border border-zinc-300 bg-white px-4 py-2 text-sm font-medium hover:bg-zinc-100" %>
+  </div>
+</section>
+
+<section class="mb-8 grid gap-4 md:grid-cols-5">
+  <div class="rounded-lg border border-zinc-200 bg-white p-5">
+    <p class="text-sm text-zinc-500">Opublikowane kursy</p>
+    <p class="mt-2 text-3xl font-semibold"><%= @courses.published.count %></p>
+  </div>
+  <div class="rounded-lg border border-zinc-200 bg-white p-5">
+    <p class="text-sm text-zinc-500">Uczestnicy</p>
+    <p class="mt-2 text-3xl font-semibold"><%= @students.count %></p>
+  </div>
+  <div class="rounded-lg border border-zinc-200 bg-white p-5">
+    <p class="text-sm text-zinc-500">Opłacony przychód</p>
+    <p class="mt-2 whitespace-nowrap text-2xl font-semibold"><%= money(@paid_revenue_cents) %></p>
+  </div>
+  <div class="rounded-lg border border-zinc-200 bg-white p-5">
+    <p class="text-sm text-zinc-500">Płatności po terminie</p>
+    <p class="mt-2 text-3xl font-semibold"><%= @overdue_payments %></p>
+  </div>
+  <div class="rounded-lg border border-zinc-200 bg-white p-5">
+    <p class="text-sm text-zinc-500">Frekwencja</p>
+    <p class="mt-2 text-3xl font-semibold"><%= @attendance_rate %>%</p>
+  </div>
+</section>
+
+<section class="mb-6 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+  <div class="rounded-lg border border-zinc-200 bg-white">
+    <div class="border-b border-zinc-200 px-5 py-4">
+      <h2 class="font-semibold">Kursy i obłożenie</h2>
+    </div>
+    <div class="divide-y divide-zinc-100">
+      <% @courses.limit(6).each do |course| %>
+        <%= link_to course, class: "grid gap-3 px-5 py-4 hover:bg-zinc-50 md:grid-cols-[1fr_auto]" do %>
+          <div>
+            <div class="flex items-center gap-2">
+              <p class="font-medium"><%= course.title %></p>
+              <span class="rounded-full px-2 py-1 text-xs font-medium <%= badge_class(course.status) %>"><%= label_for(course.status) %></span>
+            </div>
+            <p class="mt-1 text-sm text-zinc-500"><%= course.category %> · <%= course.instructor.name %> · start <%= l(course.starts_on, format: :long) %></p>
+          </div>
+          <div class="text-sm text-zinc-600"><%= course.active_enrollments_count %>/<%= course.capacity %> miejsc</div>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="rounded-lg border border-zinc-200 bg-white">
+    <div class="border-b border-zinc-200 px-5 py-4">
+      <h2 class="font-semibold">Płatności do sprawdzenia</h2>
+    </div>
+    <div class="divide-y divide-zinc-100">
+      <% @payments_due.each do |payment| %>
+        <div class="px-5 py-4">
+          <div class="flex items-center justify-between gap-3">
+            <p class="font-medium"><%= payment.enrollment.student.full_name %></p>
+            <span class="rounded-full px-2 py-1 text-xs font-medium <%= badge_class(payment.status) %>"><%= label_for(payment.status) %></span>
+          </div>
+          <p class="mt-1 text-sm text-zinc-500"><%= payment.enrollment.course.title %> · termin <%= l(payment.due_on, format: :long) %></p>
+          <p class="mt-2 text-sm font-medium"><%= money(payment.amount_cents) %></p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</section>
+
+<section class="grid gap-6 lg:grid-cols-[1fr_1fr]">
+<div class="rounded-lg border border-zinc-200 bg-white">
+  <div class="border-b border-zinc-200 px-5 py-4">
+    <h2 class="font-semibold">Powiadomienia</h2>
+  </div>
+  <div class="divide-y divide-zinc-100">
+    <% @notifications.each do |notification| %>
+      <div class="grid gap-3 px-5 py-4 md:grid-cols-[1fr_auto]">
+        <div>
+          <div class="flex items-center gap-2">
+            <p class="font-medium"><%= notification.title %></p>
+            <span class="rounded-full px-2 py-1 text-xs font-medium <%= badge_class(notification.priority) %>"><%= label_for(notification.priority) %></span>
+          </div>
+          <p class="mt-1 text-sm text-zinc-500"><%= notification.body %></p>
+        </div>
+        <%= button_to "Zrobione", notification_path(notification), method: :patch, class: "rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm hover:bg-zinc-100" %>
+      </div>
+    <% end %>
+    <% if @notifications.empty? %>
+      <p class="px-5 py-4 text-sm text-zinc-500">Brak nowych alertów operacyjnych.</p>
+    <% end %>
+  </div>
+</div>
+
+<div class="rounded-lg border border-zinc-200 bg-white">
+  <div class="border-b border-zinc-200 px-5 py-4">
+    <h2 class="font-semibold">Najbliższe zajęcia</h2>
+  </div>
+  <div class="divide-y divide-zinc-100">
+    <% @upcoming_lessons.each do |lesson| %>
+      <%= link_to lesson.course, class: "block p-5 hover:bg-zinc-50" do %>
+        <p class="text-xs font-medium uppercase text-zinc-500"><%= l(lesson.starts_at, format: :short) %></p>
+        <p class="mt-2 font-medium"><%= lesson.topic %></p>
+        <p class="mt-1 text-sm text-zinc-500"><%= lesson.course.title %></p>
+      <% end %>
+    <% end %>
+  </div>
+</div>
+</section>

@@ -1,0 +1,56 @@
+<%= form_with model: course, class: "max-w-2xl rounded-lg border border-zinc-200 bg-white p-6" do |form| %>
+  <% if course.errors.any? %>
+    <div class="mb-5 rounded-lg border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">
+      <p class="font-medium">Nie można zapisać kursu. Liczba błędów: <%= course.errors.count %>.</p>
+      <ul class="mt-2 list-disc pl-5">
+        <% course.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="grid gap-4 md:grid-cols-2">
+    <div class="md:col-span-2">
+      <%= form.label :title, class: "mb-1 block text-sm font-medium" %>
+      <%= form.text_field :title, class: "w-full rounded-md border-zinc-300" %>
+    </div>
+    <div>
+      <%= form.label :instructor_id, class: "mb-1 block text-sm font-medium" %>
+      <%= form.collection_select :instructor_id, current_school.instructors.order(:name), :id, :name, {}, class: "w-full rounded-md border-zinc-300" %>
+    </div>
+    <div>
+      <%= form.label :status, class: "mb-1 block text-sm font-medium" %>
+      <%= form.select :status, Course.statuses.keys.map { |status| [ label_for(status).capitalize, status ] }, {}, class: "w-full rounded-md border-zinc-300" %>
+    </div>
+    <div>
+      <%= form.label :category, class: "mb-1 block text-sm font-medium" %>
+      <%= form.text_field :category, class: "w-full rounded-md border-zinc-300" %>
+    </div>
+    <div>
+      <%= form.label :level, class: "mb-1 block text-sm font-medium" %>
+      <%= form.text_field :level, class: "w-full rounded-md border-zinc-300" %>
+    </div>
+    <div>
+      <%= form.label :starts_on, class: "mb-1 block text-sm font-medium" %>
+      <%= form.date_field :starts_on, class: "w-full rounded-md border-zinc-300" %>
+    </div>
+    <div>
+      <%= form.label :ends_on, class: "mb-1 block text-sm font-medium" %>
+      <%= form.date_field :ends_on, class: "w-full rounded-md border-zinc-300" %>
+    </div>
+    <div>
+      <%= form.label :capacity, class: "mb-1 block text-sm font-medium" %>
+      <%= form.number_field :capacity, min: 1, class: "w-full rounded-md border-zinc-300" %>
+    </div>
+    <div>
+      <%= form.label :price_cents, class: "mb-1 block text-sm font-medium" %>
+      <%= form.number_field :price_cents, min: 0, step: 100, class: "w-full rounded-md border-zinc-300" %>
+    </div>
+  </div>
+
+  <div class="mt-6 flex gap-3">
+    <%= form.submit "Zapisz", class: "rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700" %>
+    <%= link_to "Anuluj", courses_path, class: "rounded-md border border-zinc-300 bg-white px-4 py-2 text-sm font-medium hover:bg-zinc-100" %>
+  </div>
+<% end %>

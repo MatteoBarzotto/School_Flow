@@ -1,0 +1,23 @@
+one:
+  school: one
+  instructor: one
+  title: English B1 Teens
+  category: Language
+  level: B1
+  starts_on: <%= Date.current.next_week %>
+  ends_on: <%= Date.current.next_week + 3.months %>
+  capacity: 1
+  price_cents: 32000
+  status: 1
+
+two:
+  school: two
+  instructor: two
+  title: Sketching Basics
+  category: Art
+  level: Open
+  starts_on: <%= Date.current.next_month %>
+  ends_on: <%= Date.current.next_month + 2.months %>
+  capacity: 8
+  price_cents: 22000
+  status: 0

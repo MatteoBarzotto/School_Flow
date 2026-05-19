@@ -1,0 +1,11 @@
+one:
+  lesson_session: one
+  enrollment: one
+  status: 1
+  note: On time
+
+two:
+  lesson_session: two
+  enrollment: two
+  status: 0
+  note:
