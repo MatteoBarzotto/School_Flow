@@ -1,42 +1,43 @@
 # SchoolFlow
 
-SchoolFlow is a Ruby on Rails app for managing a small education business: courses, participants, enrollments, lessons, attendance, payments and day-to-day follow-ups.
+SchoolFlow to aplikacja Ruby on Rails do zarządzania małą szkołą zajęciową: kursami, uczestnikami, zapisami, lekcjami, obecnościami, płatnościami i codziennymi follow-upami.
 
-I built it as a portfolio project close to the domain of school-management SaaS products. The goal was not to make another generic CRUD app, but to model a realistic workflow: a school opens a course, enrolls students, tracks capacity, schedules lessons, marks attendance, follows up with guardians and keeps an eye on payments.
+Projekt powstał jako aplikacja portfolio bliska domenie systemów SaaS dla szkół językowych, sportowych i artystycznych. Nie chciałem robić kolejnego prostego CRUD-a, tylko pokazać pełniejszy workflow: szkoła otwiera kurs, zapisuje uczestników, pilnuje miejsc, planuje zajęcia, oznacza obecność, kontaktuje się z opiekunami i kontroluje płatności.
 
-## Screenshots
+## Zrzuty ekranu
 
-### Operations dashboard
+### Pulpit operacyjny
 
-![Operations dashboard](docs/screenshots/dashboard.png)
+![Pulpit operacyjny](docs/screenshots/dashboard.png)
 
-### Course details, enrollments and attendance
+### Szczegóły kursu, zapisy i obecności
 
-![Course details](docs/screenshots/course-details.png)
+![Szczegóły kursu](docs/screenshots/course-details.png)
 
-### Reports
+### Raporty
 
-![Reports](docs/screenshots/reports.png)
+![Raporty](docs/screenshots/reports.png)
 
-### Student CRM timeline
+### Profil uczestnika i notatki CRM
 
-![Student CRM](docs/screenshots/student-crm.png)
+![Profil uczestnika](docs/screenshots/student-crm.png)
 
-## What the app does
+## Co robi aplikacja
 
-- Shows an operations dashboard with course, revenue, payment and attendance metrics.
-- Manages courses with instructors, status, dates, capacity and pricing.
-- Tracks students, guardians, enrollments and open balances.
-- Prevents duplicate enrollments and protects courses from overbooking.
-- Creates the initial payment automatically after a student enrolls.
-- Schedules lesson sessions and prepares attendance lists for active enrollments.
-- Marks attendance as present, absent, excused or unknown.
-- Calculates attendance rates for lessons, courses, students and the whole school.
-- Generates operational notifications for overdue payments, low attendance, follow-ups and almost-full courses.
-- Adds CRM notes to student profiles with optional follow-up dates.
-- Provides an instructor workspace focused on upcoming lessons and course health.
-- Exports CSV reports, course rosters and student lists.
-- Adds lightweight search, sorting and pagination to the student list.
+- Pokazuje pulpit operacyjny z metrykami kursów, przychodu, płatności i frekwencji.
+- Pozwala zarządzać kursami: instruktor, status, terminy, limit miejsc i cena.
+- Przechowuje uczestników, opiekunów, zapisy i otwarte salda.
+- Blokuje podwójny zapis tego samego uczestnika na ten sam kurs.
+- Pilnuje limitu miejsc przy aktywnych zapisach.
+- Automatycznie tworzy pierwszą płatność po zapisaniu uczestnika na kurs.
+- Pozwala planować lekcje i automatycznie przygotowuje listy obecności.
+- Obsługuje obecności: obecny, nieobecny, usprawiedliwiony, nieoznaczony.
+- Liczy frekwencję dla lekcji, kursów, uczestników i całej szkoły.
+- Generuje alerty operacyjne: zaległe płatności, niska frekwencja, follow-upy i prawie pełne kursy.
+- Dodaje notatki CRM na profilu uczestnika, także z datą follow-upu.
+- Ma panel instruktora z jego kursami i nadchodzącymi zajęciami.
+- Eksportuje raporty, listy uczestników i listy kursów do CSV.
+- Ma proste wyszukiwanie, sortowanie i paginację uczestników.
 
 ## Stack
 
@@ -49,9 +50,9 @@ I built it as a portfolio project close to the domain of school-management SaaS 
 - Minitest
 - RuboCop
 
-## Domain model
+## Model domeny
 
-The main models are:
+Główne modele:
 
 - `School`
 - `User`
@@ -65,27 +66,27 @@ The main models are:
 - `Notification`
 - `StudentNote`
 
-Some examples of business rules handled in the models:
+Przykładowe reguły biznesowe obsługiwane w modelach:
 
-- a student cannot be enrolled twice in the same course,
-- an active enrollment cannot exceed course capacity,
-- a course instructor must belong to the same school,
-- an attendance record must belong to an enrollment from the same course,
-- instructor users must be connected to an instructor profile,
-- overdue payments and low attendance can generate operational notifications.
+- uczestnik nie może być zapisany dwa razy na ten sam kurs,
+- aktywny zapis nie może przekroczyć limitu miejsc,
+- instruktor kursu musi należeć do tej samej szkoły,
+- obecność musi dotyczyć zapisu z tego samego kursu co lekcja,
+- użytkownik z rolą instruktora musi być połączony z profilem instruktora,
+- zaległe płatności i niska frekwencja mogą generować alerty operacyjne.
 
-## Code structure
+## Struktura kodu
 
-- `app/models` - Active Record models, validations and domain methods.
-- `app/controllers` - Rails controllers for courses, students, enrollments, payments, reports and operations.
-- `app/services/notification_generator.rb` - service object for operational alerts.
-- `app/jobs` - background jobs for overdue payments and notification digests.
-- `app/views` - ERB views styled with Tailwind.
-- `app/javascript/controllers/course_filter_controller.js` - Stimulus filtering for courses.
-- `db/migrate` - database schema changes.
-- `test` - model, controller, job and service tests.
+- `app/models` - modele Active Record, relacje, walidacje i metody domenowe.
+- `app/controllers` - kontrolery Rails dla kursów, uczestników, zapisów, płatności, raportów i operacji.
+- `app/services/notification_generator.rb` - service object generujący alerty operacyjne.
+- `app/jobs` - joby dla zaległych płatności i digestu powiadomień.
+- `app/views` - widoki ERB ostylowane Tailwindem.
+- `app/javascript/controllers/course_filter_controller.js` - filtr kursów napisany w Stimulusie.
+- `db/migrate` - migracje bazy danych.
+- `test` - testy modeli, kontrolerów, jobów i service objecta.
 
-## Setup
+## Uruchomienie lokalnie
 
 ```bash
 bundle install
@@ -93,39 +94,39 @@ bin/rails db:create db:migrate db:seed
 bin/dev
 ```
 
-The seed data creates a demo school with instructors, students, courses, lessons, attendance, payments, notifications and CRM notes.
+Seed tworzy przykładową szkołę, instruktorów, uczestników, kursy, lekcje, obecności, płatności, powiadomienia i notatki CRM.
 
-## Tests and quality
+## Testy i jakość kodu
 
-Run the test suite:
+Uruchomienie testów:
 
 ```bash
 bin/rails test
 ```
 
-Run RuboCop:
+Uruchomienie RuboCopa:
 
 ```bash
 bin/rubocop
 ```
 
-Current status:
+Aktualny stan:
 
-- 39 tests
-- 90 assertions
-- 0 failures
+- 39 testów
+- 90 asercji
+- 0 błędów testów
 - 0 RuboCop offenses
 
-## Design decisions
+## Decyzje techniczne
 
-I kept the app intentionally Rails-native. Most of the work is handled through Active Record, ERB, Tailwind, Turbo and small Stimulus controllers. For this type of product, that keeps the code easy to review and avoids unnecessary frontend complexity.
+Aplikacja jest celowo możliwie railsowa. Większość logiki opiera się o Active Record, ERB, Tailwind, Turbo i małe kontrolery Stimulus. Przy takim typie produktu to ułatwia review kodu i nie dokłada niepotrzebnej złożoności frontendowej.
 
-The UI is in Polish because the target users are Polish school operators. Internally, enum values stay in English, while helpers translate statuses and risk labels for the interface.
+Interfejs jest po polsku, bo docelowym użytkownikiem są operatorzy polskich szkół. Wewnątrz kodu wartości enumów zostają po angielsku, a helper tłumaczy statusy i etykiety ryzyka na potrzeby UI.
 
-## What I would add next
+## Co dodałbym dalej
 
-- Real authentication and authorization, probably with Devise plus Pundit.
-- Sidekiq and Redis for production background jobs.
-- Better audit history for payments and attendance changes.
-- More advanced reporting by month and course category.
-- System tests for the most important user flows.
+- Prawdziwe logowanie i autoryzację, np. Devise + Pundit.
+- Sidekiq i Redis dla jobów w środowisku produkcyjnym.
+- Dokładniejszy audit log dla zmian płatności i obecności.
+- Raporty miesięczne po kategoriach kursów.
+- Testy systemowe dla najważniejszych ścieżek użytkownika.
